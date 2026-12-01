@@ -1586,6 +1586,40 @@ body{background:radial-gradient(ellipse 120% 90% at 50% 20%,#fdf9ff 0%,#f1e4f8 5
 .hero-once{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(20px,6vw,26px);letter-spacing:.06em;color:#fff6e6;margin-bottom:10px;text-shadow:0 0 14px rgba(80,40,110,.85),0 0 5px rgba(80,40,110,.9),0 1px 2px rgba(60,30,90,.8)}
 .footer-end{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:19px;color:#6d48a6;margin:4px 0 12px;letter-spacing:.03em}
 #lanternas{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+
+/* ══ Rapunzel: sol de Corona en oro rosa + globos de cantoya (2 dic) ══ */
+.hero-sol{display:block;width:64px;height:64px;margin:0 auto 8px;background:url(assets/sol-corona-rosa.webp) center/contain no-repeat;
+  filter:drop-shadow(0 0 10px rgba(255,236,214,.9)) drop-shadow(0 0 22px rgba(244,164,192,.55));animation:solGira 40s linear infinite}
+@keyframes solGira{to{transform:rotate(360deg)}}
+.ornament{position:relative}
+.orn-sol{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-6px 0 0 -17px;background:url(assets/sol-corona-rosa.webp) center/contain no-repeat;
+  filter:drop-shadow(0 0 6px rgba(244,164,192,.45));animation:solGira 36s linear infinite;pointer-events:none}
+.ornament:nth-of-type(even) .orn-sol{animation-direction:reverse}
+.cd-box{position:relative;overflow:visible;isolation:isolate}
+.cd-sol{position:absolute;left:50%;top:38%;width:122%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.cd-sol i{position:absolute;inset:0;background:url(assets/sol-corona-rosa.webp) center/contain no-repeat;opacity:.34;animation:solGira 48s linear infinite}
+.cd-box:nth-child(even) .cd-sol i{animation-direction:reverse}
+.cd-sol b{position:absolute;inset:0;-webkit-mask:url(assets/sol-mask.png) center/contain no-repeat;mask:url(assets/sol-mask.png) center/contain no-repeat;
+  background:linear-gradient(115deg,transparent 36%,rgba(255,252,240,.95) 47%,transparent 58%);background-size:300% 100%;opacity:.55;animation:solBrillo 5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.7s)}
+@keyframes solBrillo{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.cd-grid .cd-box{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:24px 0 10px}
+.cd-grid .cd-box::before,.cd-grid .cd-box::after{display:none!important}
+.cd-sol{top:47%;width:118%}.cd-sol i{opacity:.5;filter:drop-shadow(0 0 8px rgba(255,236,214,.9))}
+.cd-grid .cd-num{text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,250,246,.95)) drop-shadow(0 0 2px #fff)}
+/* itinerario: cada punto es un globo de cantoya que se enciende */
+#itinGrid .itin-dot{width:30px;height:40px;margin-top:-12px;border:0!important;border-radius:0;background:none!important;box-shadow:none!important}
+#itinGrid .itin-dot.is-lit{background:none!important;box-shadow:none!important}
+.it-globo{position:absolute;inset:0;display:block;transition:filter .8s}
+.it-globo svg{width:100%;height:100%;display:block;overflow:visible}
+.it-globo .ig-luz{opacity:.15;transition:opacity .8s}
+.it-globo .ig-flama{opacity:.3;transform-origin:32px 80px}
+#itinGrid .itin-dot:not(.is-lit) .it-globo{filter:saturate(.55) brightness(.92)}
+#itinGrid .itin-dot.is-lit .it-globo{filter:drop-shadow(0 0 8px rgba(255,200,120,.85)) drop-shadow(0 0 18px rgba(244,164,192,.5));animation:globoFlota 3.8s ease-in-out infinite}
+#itinGrid .itin-dot.is-lit .ig-luz{opacity:1}
+#itinGrid .itin-dot.is-lit .ig-flama{opacity:1;animation:globoFlama .2s steps(2) infinite alternate}
+@keyframes globoFlota{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-5px) rotate(2.5deg)}}
+@keyframes globoFlama{from{transform:scale(1,1)}to{transform:scale(.86,1.12)}}
+@media (prefers-reduced-motion:reduce){.hero-sol,.orn-sol,.cd-sol i,.cd-sol b,#itinGrid .itin-dot.is-lit .it-globo,#itinGrid .itin-dot.is-lit .ig-flama{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
 
@@ -3768,15 +3802,39 @@ var Book=(function(){
   var g=cv.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),L=[],on=true;
   function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
   function mk(init){var r=7+Math.random()*9;return{x:Math.random()*W,y:init?Math.random()*H:H+30,r:r,vy:.18+Math.random()*.22,ph:Math.random()*6.3,sw:.4+Math.random()*.6,a:.28+Math.random()*.3}}
-  size();addEventListener('resize',size);for(var i=0;i<(W<500?7:11);i++)L.push(mk(true));
+  size();addEventListener('resize',size);for(var i=0;i<(W<500?9:13);i++)L.push(mk(true));
   document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)requestAnimationFrame(f)});
   function f(t){if(!on)return;g.clearRect(0,0,W,H);
     for(var i=0;i<L.length;i++){var l=L[i];if(!reduce){l.y-=l.vy;l.x+=Math.sin(t/1000*l.sw+l.ph)*.25}if(l.y<-40)L[i]=l=mk(false);
       var fl=.85+.15*Math.sin(t/300+l.ph),R=l.r*5.5,gr=g.createRadialGradient(l.x,l.y,0,l.x,l.y,R);
       gr.addColorStop(0,'rgba(255,244,214,'+(l.a*fl)+')');gr.addColorStop(.18,'rgba(255,214,120,'+(l.a*.7*fl)+')');gr.addColorStop(.5,'rgba(244,164,192,'+(l.a*.18)+')');gr.addColorStop(1,'rgba(244,164,192,0)');
-      g.fillStyle=gr;g.fillRect(l.x-R,l.y-R,R*2,R*2)}
+      g.fillStyle=gr;g.fillRect(l.x-R,l.y-R,R*2,R*2)
+      var h=l.r*1.45,tw=l.r*1.05,bw=l.r*.72,ty=l.y-h*.55,by=l.y+h*.45,sw=Math.sin(t/1400+l.ph)*.06;
+      g.save();g.translate(l.x,l.y);g.rotate(sw);g.translate(-l.x,-l.y);g.globalAlpha=Math.min(.95,l.a*2.4);
+      var pg=g.createLinearGradient(0,ty,0,by);pg.addColorStop(0,'#fff4e4');pg.addColorStop(.5,'#ffd6a6');pg.addColorStop(1,'#f2a27e');
+      g.fillStyle=pg;g.beginPath();g.moveTo(l.x-tw/2,ty);g.quadraticCurveTo(l.x,ty-h*.12,l.x+tw/2,ty);g.lineTo(l.x+bw/2,by);g.quadraticCurveTo(l.x,by+h*.08,l.x-bw/2,by);g.closePath();g.fill();
+      g.fillStyle='rgba(255,252,236,'+(.55*fl)+')';g.beginPath();g.ellipse(l.x,by-h*.12,bw*.28,h*.14,0,0,6.3);g.fill();
+      g.restore();g.globalAlpha=1}
     requestAnimationFrame(f)}
   requestAnimationFrame(f);
+})();
+</script>
+<script>
+/* Rapunzel: soles de Corona en contador y ornamentos + globos de cantoya en el itinerario */
+(function(){
+  document.querySelectorAll('.ornament').forEach(function(o){if(!o.querySelector('.orn-sol')){var s=document.createElement('span');s.className='orn-sol';s.setAttribute('aria-hidden','true');o.appendChild(s)}});
+  document.querySelectorAll('.cd-box').forEach(function(b,i){if(!b.querySelector('.cd-sol')){var s=document.createElement('span');s.className='cd-sol';s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');s.innerHTML='<i></i><b></b>';b.insertBefore(s,b.firstChild)}});
+  var G='<svg viewBox="0 0 64 86" aria-hidden="true"><defs>'+
+    '<linearGradient id="igP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3e6"/><stop offset=".45" stop-color="#ffd3a8"/><stop offset=".8" stop-color="#f4a58a"/><stop offset="1" stop-color="#d98a86"/></linearGradient>'+
+    '<radialGradient id="igL" cx=".5" cy=".85" r=".62"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe7b4" stop-opacity=".9"/><stop offset="1" stop-color="#ffb07a" stop-opacity="0"/></radialGradient>'+
+    '<radialGradient id="igF" cx=".5" cy=".7" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient></defs>'+
+    '<path d="M9 7 Q32 -1 55 7 L50 70 Q32 76 14 70 Z" fill="url(#igP)"/>'+
+    '<path class="ig-luz" d="M9 7 Q32 -1 55 7 L50 70 Q32 76 14 70 Z" fill="url(#igL)"/>'+
+    '<g stroke="#a8605f" stroke-opacity=".3" stroke-width=".9" fill="none"><path d="M21 4.6 Q20 40 23 72.6"/><path d="M43 4.6 Q44 40 41 72.6"/><path d="M11 26 Q32 21 53 26"/></g>'+
+    '<image href="assets/sol-corona-rosa.webp" x="19" y="22" width="26" height="26" opacity=".9"/>'+
+    '<ellipse cx="32" cy="71" rx="18" ry="3.6" fill="none" stroke="#8f4f5b" stroke-width="1.5"/>'+
+    '<ellipse class="ig-flama" cx="32" cy="79" rx="4.2" ry="6" fill="url(#igF)"/></svg>';
+  document.querySelectorAll('#itinGrid .itin-dot').forEach(function(d){if(!d.querySelector('.it-globo')){var s=document.createElement('span');s.className='it-globo';s.innerHTML=G;d.appendChild(s)}});
 })();
 </script>
 </body>

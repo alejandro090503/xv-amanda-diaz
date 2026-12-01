@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,viewport-fit=cover">
+<link rel="preload" as="image" href="portada.jpg?v=4" fetchpriority="high">
 <title>Mis XV Años · Amanda · 17 Enero 2027</title>
 <meta name="description" content="Celebra conmigo mis XV años. Una noche especial en Katy, Texas — 17 de Enero 2027 · Abre tu invitación 💌">
 <meta property="og:type"        content="website">
@@ -3836,6 +3837,12 @@ var Book=(function(){
     '<ellipse class="ig-flama" cx="32" cy="79" rx="4.2" ry="6" fill="url(#igF)"/></svg>';
   document.querySelectorAll('#itinGrid .itin-dot').forEach(function(d){if(!d.querySelector('.it-globo')){var s=document.createElement('span');s.className='it-globo';s.innerHTML=G;d.appendChild(s)}});
 })();
+</script>
+<script>
+/* fotos: se descargan mientras está el sobre, para que ya estén listas al abrir */
+(function(){var u=['portada.jpg?v=4','foto1.jpg?v=3','foto2.jpg?v=3','foto3.jpg?v=3','foto4.jpg?v=3','foto5.jpg?v=3','foto6.jpg?v=4','foto7.jpg?v=3','sobre.jpg'];
+function go(){u.forEach(function(x,i){setTimeout(function(){var m=new Image();m.decoding='async';m.src=x},i*120)})}
+if(document.readyState==='complete')go();else addEventListener('load',go)})();
 </script>
 </body>
 </html>

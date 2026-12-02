@@ -1622,6 +1622,15 @@ body{background:radial-gradient(ellipse 120% 90% at 50% 20%,#fdf9ff 0%,#f1e4f8 5
 @keyframes globoFlota{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-5px) rotate(2.5deg)}}
 @keyframes globoFlama{from{transform:scale(1,1)}to{transform:scale(.86,1.12)}}
 @media (prefers-reduced-motion:reduce){.hero-sol,.orn-sol,.cd-sol i,.cd-sol b,#itinGrid .itin-dot.is-lit .it-globo,#itinGrid .itin-dot.is-lit .ig-flama{animation:none}}
+.fam-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px auto 14px;color:#B76E79}
+.fam-orn i{display:block;width:54px;height:1px;background:linear-gradient(90deg,transparent,#B76E79,#D4AF37)}
+.fam-orn i:last-child{transform:scaleX(-1)}
+.fam-orn span{font-size:13px}
+.fam-big{font-size:clamp(24px,7vw,28px);letter-spacing:.04em}
+.fam-amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#B76E79;margin:2px 0}
+.fam-padres .fam-msg{margin:18px auto 0;font-size:18px}
+.fam-padres .fam-fin{margin-top:12px;font-size:19px;color:#4a2d6c;font-weight:700}
+.fam-padres .fam-role{margin-bottom:12px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
 
@@ -1806,10 +1815,15 @@ body{background:radial-gradient(ellipse 120% 90% at 50% 20%,#fdf9ff 0%,#f1e4f8 5
     <img class="adorno a-inf-izq" style="--o:.22" src="assets/adorno-peonia-lila.webp" alt="" aria-hidden="true" onerror="this.remove()">
     <h2 class="script-title metal rv">Mis Padres</h2>
     <div class="fam-hijos fam-padres rv">
-      <p class="fam-msg">Mis padres Freddy Diaz y Glorimel Albany hoy dan su bendición para celebrar un gran día: el paso de una hermosa niña que se convierte en una señorita y comienza a vivir otra etapa que los enorgullece, y la presentan ante Dios y ante todos ustedes.</p>
-      <div class="fam-role">Con el amor y la bendición de</div>
-      <div class="fam-name">Glorimel Albany</div>
-      <div class="fam-name">Freddy Diaz</div>
+      <div class="fam-orn" aria-hidden="true"><i></i><span>&#10022;</span><i></i></div>
+      <div class="fam-role">Mis padres</div>
+      <div class="fam-name fam-big">Freddy Diaz</div>
+      <div class="fam-amp">y</div>
+      <div class="fam-name fam-big">Glorimel Albany</div>
+      <p class="fam-msg">hoy dan su bendición para celebrar un gran día: el paso de una hermosa niña que se convierte en una señorita y comienza a vivir otra etapa que los enorgullece.</p>
+      <p class="fam-msg fam-fin">Y la presentan ante Dios<br>y ante todos ustedes.</p>
+      <div class="fam-orn" aria-hidden="true"><i></i><span>&#10022;</span><i></i></div>
+    </div>
     </div>
 
   </section>
